@@ -133,7 +133,7 @@ Cada sección incluye la maqueta visual correspondiente al panel y su especifica
 
 ### UI-07 — Editar o reprogramar
 
-![UI-07 — Editar o reprogramar](paneles/UI-07.png)
+![UI-07 — Editar o reprogramar](peneles/UI-07.png)
 
 **Tipo:** Reutilización de UI-04 y UI-05  
 **Trazabilidad:** RF-03, RF-09, RF-10, RF-11
@@ -148,7 +148,7 @@ Cada sección incluye la maqueta visual correspondiente al panel y su especifica
 
 ### UI-08 — Duplicar actividad
 
-![UI-08 — Duplicar actividad](paneles/UI-08.png)
+![UI-08 — Duplicar actividad](peneles/UI-08.png)
 
 **Tipo:** Variante del formulario de registro  
 **Trazabilidad:** RF-05 · RN-02
@@ -163,7 +163,7 @@ Cada sección incluye la maqueta visual correspondiente al panel y su especifica
 
 ### UI-09 — Búsqueda especializada
 
-![UI-09 — Búsqueda especializada](paneles/UI-09.png)
+![UI-09 — Búsqueda especializada](peneles/UI-09.png)
 
 **Tipo:** Pantalla independiente  
 **Trazabilidad:** RF-12, RF-13, RF-14
@@ -178,7 +178,7 @@ Cada sección incluye la maqueta visual correspondiente al panel y su especifica
 
 ### UI-10 — Criterios adicionales
 
-![UI-10 — Criterios adicionales](paneles/UI-10.png)
+![UI-10 — Criterios adicionales](peneles/UI-10.png)
 
 **Tipo:** Variante de UI-09  
 **Trazabilidad:** RF-12, RF-14, RF-15, RF-16
@@ -193,7 +193,7 @@ Cada sección incluye la maqueta visual correspondiente al panel y su especifica
 
 ### UI-11 — Resultados de búsqueda
 
-![UI-11 — Resultados de búsqueda](paneles/UI-11.png)
+![UI-11 — Resultados de búsqueda](peneles/UI-11.png)
 
 **Tipo:** Pantalla independiente  
 **Trazabilidad:** RF-12, RF-13, RF-14, RF-15
@@ -208,7 +208,7 @@ Cada sección incluye la maqueta visual correspondiente al panel y su especifica
 
 ### UI-12 — Ajustes
 
-![UI-12 — Ajustes](paneles/UI-12.png)
+![UI-12 — Ajustes](peneles/UI-12.png)
 
 **Tipo:** Pantalla independiente  
 **Trazabilidad:** RF-06, RF-07, RF-08
@@ -222,7 +222,7 @@ Cada sección incluye la maqueta visual correspondiente al panel y su especifica
 
 ### UI-13 — Catálogo de etiquetas
 
-![UI-13 — Catálogo de etiquetas](paneles/UI-13.png)
+![UI-13 — Catálogo de etiquetas](peneles/UI-13.png)
 
 **Tipo:** Pantalla independiente  
 **Trazabilidad:** RF-07
@@ -237,7 +237,7 @@ Cada sección incluye la maqueta visual correspondiente al panel y su especifica
 
 ### UI-14 — Formulario de etiqueta
 
-![UI-14 — Formulario de etiqueta](paneles/UI-14.png)
+![UI-14 — Formulario de etiqueta](peneles/UI-14.png)
 
 **Tipo:** Formulario reutilizable · alta y edición  
 **Trazabilidad:** RF-07
@@ -252,7 +252,7 @@ Cada sección incluye la maqueta visual correspondiente al panel y su especifica
 
 ### UI-15 — Catálogo de ubicaciones
 
-![UI-15 — Catálogo de ubicaciones](paneles/UI-15.png)
+![UI-15 — Catálogo de ubicaciones](peneles/UI-15.png)
 
 **Tipo:** Pantalla independiente  
 **Trazabilidad:** RF-08
@@ -266,7 +266,7 @@ Cada sección incluye la maqueta visual correspondiente al panel y su especifica
 
 ### UI-16 — Formulario de ubicación
 
-![UI-16 — Formulario de ubicación](paneles/UI-16.png)
+![UI-16 — Formulario de ubicación](peneles/UI-16.png)
 
 **Tipo:** Formulario reutilizable · alta y edición  
 **Trazabilidad:** RF-08
@@ -281,7 +281,7 @@ Cada sección incluye la maqueta visual correspondiente al panel y su especifica
 
 ### UI-17 — Actividades archivadas
 
-![UI-17 — Actividades archivadas](paneles/UI-17.png)
+![UI-17 — Actividades archivadas](peneles/UI-17.png)
 
 **Tipo:** Pantalla independiente  
 **Trazabilidad:** RF-06, RF-12, RF-17
@@ -296,7 +296,7 @@ Cada sección incluye la maqueta visual correspondiente al panel y su especifica
 
 ### UI-18 — Historial textual
 
-![UI-18 — Historial textual](paneles/UI-18.png)
+![UI-18 — Historial textual](peneles/UI-18.png)
 
 **Tipo:** Panel de consulta reutilizable  
 **Trazabilidad:** RF-09, RF-10, RF-15
@@ -311,7 +311,7 @@ Cada sección incluye la maqueta visual correspondiente al panel y su especifica
 
 ### UI-19 — Filtros de consulta
 
-![UI-19 — Filtros de consulta](paneles/UI-19.png)
+![UI-19 — Filtros de consulta](peneles/UI-19.png)
 
 **Tipo:** Panel reutilizable  
 **Trazabilidad:** RF-02, RF-06, RF-16
@@ -326,7 +326,7 @@ Cada sección incluye la maqueta visual correspondiente al panel y su especifica
 
 ### UI-20 — Cambio de estatus
 
-![UI-20 — Cambio de estatus](paneles/UI-20.png)
+![UI-20 — Cambio de estatus](peneles/UI-20.png)
 
 **Tipo:** Selector emergente reutilizable  
 **Trazabilidad:** RF-04, RF-09
@@ -341,7 +341,7 @@ Cada sección incluye la maqueta visual correspondiente al panel y su especifica
 
 ### UI-21 — Motivo de modificación
 
-![UI-21 — Motivo de modificación](paneles/UI-21.png)
+![UI-21 — Motivo de modificación](peneles/UI-21.png)
 
 **Tipo:** Ventana emergente reutilizable  
 **Trazabilidad:** RF-03, RF-09, RF-10
@@ -355,7 +355,7 @@ Cada sección incluye la maqueta visual correspondiente al panel y su especifica
 
 ### UI-22 — Archivar o restaurar
 
-![UI-22 — Archivar o restaurar](paneles/UI-22.png)
+![UI-22 — Archivar o restaurar](peneles/UI-22.png)
 
 **Tipo:** Ventana emergente reutilizable  
 **Trazabilidad:** RF-06
@@ -369,7 +369,7 @@ Cada sección incluye la maqueta visual correspondiente al panel y su especifica
 
 ### UI-23 — Descartar cambios
 
-![UI-23 — Descartar cambios](paneles/UI-23.png)
+![UI-23 — Descartar cambios](peneles/UI-23.png)
 
 **Tipo:** Ventana emergente reutilizable  
 **Trazabilidad:** RF-01, RF-03, RF-05, RF-07, RF-08
@@ -383,7 +383,7 @@ Cada sección incluye la maqueta visual correspondiente al panel y su especifica
 
 ### UI-24 — Eliminación reforzada
 
-![UI-24 — Eliminación reforzada](paneles/UI-24.png)
+![UI-24 — Eliminación reforzada](peneles/UI-24.png)
 
 **Tipo:** Ventana emergente reutilizable  
 **Trazabilidad:** RF-17 · DAT-12
