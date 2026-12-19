@@ -43,7 +43,7 @@ Cada sección incluye la maqueta visual correspondiente al panel y su especifica
 
 ### UI-01 — Agenda principal
 
-![UI-01 — Agenda principal](/paneles/UI-01.png)
+![UI-01 — Agenda principal](peneles/UI-01.png)
 
 **Tipo:** Pantalla independiente  
 **Trazabilidad:** RF-01, RF-02, RF-04, RF-16
