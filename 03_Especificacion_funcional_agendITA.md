@@ -4,7 +4,7 @@
 
 *Comportamiento del sistema y reglas de negocio*
 
-**Identificador:** AG-FUN-01 **Versión:** 0.1 **Fecha:** 18/12/2026
+**Identificador:** AG-FUN-01 **Versión:** 0.2 **Fecha:** 18/12/2026
 
 **Estado:** Borrador de trabajo; no autoriza iniciar programación.
 
@@ -16,12 +16,19 @@ Consolidar qué debe hacer agendITA y las reglas discutidas hasta hoy. “Acorda
 
 | ID / objetivo | Requisito y resultado esperado | Estado |
 | --- | --- | --- |
-| RF-01; OBJ-01, 02 | Registrar una actividad con sus características. El sistema asigna identidad, fecha de creación y última modificación automáticamente. Resultado: la actividad queda disponible para consulta. | Acordado |
+| RF-01; OBJ-01, 02 | Registrar una actividad con sus características, permitiendo aceptar fechas y prioridad predeterminadas y omitir horarios, etiqueta, ubicación, descripción y notas. El sistema asigna identidad, fecha de creación y última modificación automáticamente. Resultado: la actividad queda disponible para consulta. | Acordado |
 | RF-02; OBJ-01, 02 | Consultar las actividades en calendario y consultar sus detalles. El día de la semana, mes y año se obtienen de las fechas. Resultado: identificar y revisar actividades programadas o realizadas. | Acordado |
 | RF-03; OBJ-03 | Modificar/reprogramar una actividad existente sin crear un registro nuevo. Resultado: conserva la identidad, actualiza datos vigentes e historial. | Acordado |
 | RF-04; OBJ-02, 03 | Actualizar el estatus a pendiente, suspendida, completada o cancelada. Resultado: se refleja el nuevo estado sin eliminar el registro. | Acordado |
 | RF-05; OBJ-01 | Duplicar una actividad como registro independiente. Resultado: el usuario puede editar la copia sin alterar la original. | Acordado; detalles pendientes |
 | RF-06; OBJ-02 | Archivar una actividad sin borrar su información. Resultado: permanece recuperable; filtros y política de desarchivado pendientes. | Acordado en concepto |
+| RF-17; OBJ-02, 03 | Eliminar definitivamente una actividad y su historial solo tras una confirmación reforzada: la aplicación muestra un texto aleatorio y el usuario debe introducirlo correctamente. Sin coincidencia o al cancelar, los datos permanecen intactos. | Acordado |
+
+### Registro flexible y confirmación de eliminación
+
+- El nombre de tarea es el dato mínimo de captura si se aceptan los demás valores iniciales. La fecha de inicio se inicializa con la fecha actual o seleccionada y la fecha final con la de inicio. La prioridad admite baja, normal y alta; normal es el valor inicial.
+- Las horas de inicio y final son opcionales de manera independiente. La etiqueta es opcional. No se capturan fechas ni horas reales adicionales.
+- La eliminación definitiva se distingue de cancelar y archivar. La confirmación requiere introducir el texto aleatorio presentado por el sistema; se debe advertir que la actividad y su historial se eliminarán. El formato y longitud del texto, la presentación y los demás detalles de interacción se precisarán posteriormente. El texto no constituye un mecanismo de autenticación.
 
 ## 3. Catálogos y documentación de cambios
 
@@ -96,23 +103,24 @@ Ejemplo de aceptación preliminar: si el usuario busca “reunión”, “Salón
 
 | ID | Definición a resolver |
 | --- | --- |
-| PF-01 | Confirmar campos obligatorios, actividades sin horario y reglas cronológicas. |
-| PF-02 | Definir niveles y valor predeterminado de prioridad; etiqueta obligatoria u opcional. |
-| PF-03 | Definir qué cambios se reportan, formato del historial, edición de notas y comportamiento del archivado/desarchivado/eliminación. |
+| PF-01 | Precisar validaciones y comportamiento temporal asociados a las horas opcionales. Campos obligatorios y horarios independientes ya definidos en AG-DAT-01. |
+| PF-02 | Resuelta: etiqueta opcional; prioridad baja, normal y alta (normal por defecto). |
+| PF-03 | Definir qué cambios se reportan, formato del historial, edición de notas y comportamiento del archivado/desarchivado; concretar la interacción de confirmación reforzada para eliminar. |
 | PF-04 | Confirmar nueva fecha de inicio obligatoria al duplicar; datos que se copian, reinician y ajustan. |
 | PF-05 | Definir gestión de catálogos, manejo de nombres duplicados, ubicaciones libres e inactividad de registros. |
 | PF-06 | Fijar regla de retraso cuando no exista hora de finalización y transiciones de estado permitidas. |
 | PF-07 | Cerrar criterios de búsqueda, pesos, funciones, tratamiento de valores ausentes, empates, criterios estrictos, umbral de resultados y búsqueda del historial. |
-| PF-08 | Determinar si las fechas reales aportan algún valor adicional; de lo contrario excluirlas. |
+| PF-08 | Resuelta: no se incorporan fechas reales de ejecución. |
 
 ## 9. Etapas posteriores
 
-Cerrar reglas funcionales y modelo de datos; elaborar diagramas de flujo; diseñar interfaces; definir arquitectura del software; validar requisitos y diseño en conjunto. Solo después iniciar programación y pruebas. Las características no funcionales (portabilidad, rendimiento, privacidad, respaldo y recuperación) requieren definición propia; no existen compromisos técnicos aprobados todavía.
+Completar las reglas funcionales a partir del modelo lógico de datos consolidado; elaborar diagramas de flujo; diseñar interfaces; definir arquitectura del software; validar requisitos y diseño en conjunto. Solo después iniciar programación y pruebas. Las características no funcionales (portabilidad, rendimiento, privacidad, respaldo y recuperación) requieren definición propia; no existen compromisos técnicos aprobados todavía.
 
 ### Control documental
 
 | Versión | Fecha | Descripción |
 | --- | --- | --- |
 | 0.1 | 18/12/2026 | Primera consolidación de acuerdos y propuestas; pendiente de validación integral. |
+| 0.2 | 18/12/2026 | Registro flexible, prioridades, exclusión de fechas reales y requisito RF-17 de eliminación definitiva protegida. |
 
 Documentos relacionados: AG-VIS-01 (Visión y alcance) y AG-DAT-01 (Diseño lógico de datos). Las referencias entre identificadores permiten rastrear objetivos, requisitos y datos. En revisiones posteriores se debe actualizar la versión y registrar los cambios aprobados.

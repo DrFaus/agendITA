@@ -4,7 +4,7 @@
 
 *agendITA — Agenda personal de escritorio*
 
-**Identificador:** AG-VIS-01 **Versión:** 0.1 **Fecha:** 18/12/2026
+**Identificador:** AG-VIS-01 **Versión:** 0.2 **Fecha:** 18/12/2026
 
 **Estado:** Borrador de trabajo; no autoriza iniciar programación.
 
@@ -18,7 +18,7 @@ El usuario necesita resolver dos problemas: organizar su tiempo y documentar su 
 
 ## 3. Usuario y contexto
 
-Usuario principal: persona que organiza sus actividades personales y profesionales. El proyecto se concibe como aplicación de escritorio y como ejercicio de enseñanza de diseño de software. No se han definido plataformas, tecnología, usuarios múltiples ni distribución comercial. El nombre agendITA alude al Instituto Tecnológico de Aguascalientes (ITA) y al diminutivo cariñoso «agendita».
+Usuario principal: persona que organiza sus actividades personales y profesionales. El proyecto se concibe como aplicación de escritorio. No se han definido plataformas, tecnología, usuarios múltiples ni distribución comercial. El nombre agendITA alude al Instituto Tecnológico de Aguascalientes (ITA) y al diminutivo cariñoso «agendita».
 
 ## 4. Objetivos específicos
 
@@ -39,6 +39,7 @@ Usuario principal: persona que organiza sus actividades personales y profesional
 - Historial textual de cambios, con fecha, hora y motivo opcional.
 - Búsqueda por múltiples características, resultados ordenados por similitud y consulta textual del historial.
 - Archivado de actividades para conservar información sin necesidad de eliminarla.
+- Eliminación definitiva de actividades mediante una confirmación reforzada con texto aleatorio para evitar eliminaciones accidentales.
 
 ## 6. Límites y criterios de diseño
 
@@ -46,6 +47,7 @@ Usuario principal: persona que organiza sus actividades personales y profesional
 - No se contemplan subtareas dependientes ni relaciones padre-hijo.
 - La duplicación de actividades se abordará antes que un sistema de recurrencia automática; este último no forma parte del alcance acordado actual.
 - No se requiere búsqueda semántica por inteligencia artificial ni mostrar al usuario la puntuación interna de similitud.
+- El usuario puede registrar una actividad con la mínima información necesaria y enriquecerla posteriormente. Los horarios y etiquetas son opcionales; la prioridad tiene un valor predeterminado.
 - Se evitará presentar datos calculados que no aporten valor suficiente (por ejemplo, duración y tiempo restante).
 - La definición de interfaces, arquitectura técnica, implementación y pruebas se realizará en etapas posteriores.
 
@@ -58,5 +60,6 @@ Propuestos para validar el alcance, sin constituir aún pruebas formales: el usu
 | Versión | Fecha | Descripción |
 | --- | --- | --- |
 | 0.1 | 18/12/2026 | Primera consolidación de acuerdos y propuestas; pendiente de validación integral. |
+| 0.2 | 18/12/2026 | Ajuste del contexto del producto, registro flexible y eliminación con confirmación reforzada. |
 
 Documentos relacionados: AG-DAT-01 (Diseño lógico de datos) y AG-FUN-01 (Especificación funcional). Las referencias entre identificadores permiten rastrear objetivos, requisitos y datos. En revisiones posteriores se debe actualizar la versión y registrar los cambios aprobados.
