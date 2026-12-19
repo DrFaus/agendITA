@@ -58,7 +58,7 @@ Cada sección incluye la maqueta visual correspondiente al panel y su especifica
 
 ### UI-02 — Calendario mensual
 
-![UI-02 — Calendario mensual](paneles/UI-02.png)
+![UI-02 — Calendario mensual](peneles/UI-02.png)
 
 **Tipo:** Pantalla independiente  
 **Trazabilidad:** RF-02, RF-01
@@ -73,7 +73,7 @@ Cada sección incluye la maqueta visual correspondiente al panel y su especifica
 
 ### UI-03 — Calendario semanal
 
-![UI-03 — Calendario semanal](paneles/UI-03.png)
+![UI-03 — Calendario semanal](peneles/UI-03.png)
 
 **Tipo:** Variante de UI-02  
 **Trazabilidad:** RF-02, RF-01
@@ -88,7 +88,7 @@ Cada sección incluye la maqueta visual correspondiente al panel y su especifica
 
 ### UI-04 — Nueva actividad
 
-![UI-04 — Nueva actividad](paneles/UI-04.png)
+![UI-04 — Nueva actividad](peneles/UI-04.png)
 
 **Tipo:** Formulario reutilizable · modo crear  
 **Trazabilidad:** RF-01, RF-07, RF-08
@@ -103,7 +103,7 @@ Cada sección incluye la maqueta visual correspondiente al panel y su especifica
 
 ### UI-05 — Detalles opcionales
 
-![UI-05 — Detalles opcionales](paneles/UI-05.png)
+![UI-05 — Detalles opcionales](peneles/UI-05.png)
 
 **Tipo:** Variante del formulario UI-04  
 **Trazabilidad:** RF-01, RF-08, RF-11
@@ -118,7 +118,7 @@ Cada sección incluye la maqueta visual correspondiente al panel y su especifica
 
 ### UI-06 — Detalle de actividad
 
-![UI-06 — Detalle de actividad](paneles/UI-06.png)
+![UI-06 — Detalle de actividad](peneles/UI-06.png)
 
 **Tipo:** Pantalla independiente reutilizada  
 **Trazabilidad:** RF-02, RF-03, RF-04, RF-05, RF-06, RF-17
