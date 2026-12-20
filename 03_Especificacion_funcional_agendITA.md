@@ -1,7 +1,7 @@
 # Especificación de requisitos funcionales
 
 **Proyecto:** agendITA  
-**Identificador:** AG-FUN-01 · **Versión:** 0.3 · **Fecha:** 19/12/2026  
+**Identificador:** AG-FUN-01 · **Versión:** 0.5 · **Fecha:** 20/12/2026  
 **Estado:** Reglas funcionales acordadas y consolidadas. Las convenciones operativas señaladas como propuestas deberán validarse antes de implementar. No autoriza iniciar programación.
 
 ## 1. Propósito y alcance
@@ -30,6 +30,8 @@ Especificar el comportamiento observable de agendITA, agenda personal móvil des
 | RF-16 | OBJ-05 | Combinar restricciones estrictas temporales (mes, año y día de semana) y alcance de archivo con criterios de similitud; compartir el motor entre búsqueda y filtros. |
 | RF-17 | OBJ-02, OBJ-03 | Eliminar una actividad y su historial definitivamente solo tras introducir correctamente un texto aleatorio y confirmar. |
 | RF-18 | OBJ-01 | Advertir coincidencias de horario sin impedir guardar. |
+| RF-19 | OBJ-02, OBJ-03 | Exportar un respaldo manual completo y portátil de la información. |
+| RF-20 | OBJ-02, OBJ-03 | Restaurar un respaldo válido por sustitución completa de la base local, sin fusionar datos y previa confirmación explícita; no aplicar cambios parciales ni perder datos por cancelación o fallo. |
 
 ## 3. Registro, validación y Agenda
 
@@ -179,16 +181,30 @@ Ejemplo: buscar exclusivamente «cena» en la descripción devuelve con similitu
 5. Mostrar los primeros 20 resultados; permitir mostrar los siguientes 20 y sucesivos, sin perder la consulta. El límite es de presentación, no de recuperación. Los criterios estrictos solos muestran los registros de su alcance, sin calcular S.
 6. Si no existen resultados, avisar y permitir cambiar los criterios. Al abrir el detalle y regresar se mantiene el estado de consulta.
 
-## 9. Verificación y seguimiento
+## 9. Exportación y restauración de respaldos
+
+RF-19 y RF-20 se incorporan como operaciones aprobadas. En Ajustes, el usuario debe poder elegir Exportar respaldo y Restaurar respaldo. No se requiere cuenta, servidor o conexión a Internet cuando se utilice un destino local.
+
+- **Exportar:** generar una copia completa de las tres tablas, incluidas notas, historial, identidades, marcas de tiempo, catálogos y vínculos; permitir elegir destino o guardar el archivo fuera del almacenamiento exclusivo de la aplicación. Informar éxito o error; no modificar registros.
+- **Restaurar:** permitir seleccionar un archivo, validarlo antes de modificar la base y recuperar toda la información compatible, incluida la conservación de asociaciones. Cancelar o fallar en la operación no debe producir cambios parciales.
+- **Política aprobada:** restaurar reemplaza la base local completa por el respaldo válido, sin fusionar datos ni resolver duplicados. Incluye las tres tablas y sus relaciones; conserva los identificadores y datos del respaldo, sin añadir eventos de edición a las actividades restauradas. Si hay información local (actividades o catálogos), se advierte expresamente que será sustituida y se requiere confirmación explícita. Si está vacía, se solicita confirmación simple de la restauración.
+- **Prevención de pérdida:** hasta confirmar y completar satisfactoriamente la restauración, conservar un estado previo íntegro y recuperable. Cancelación, archivo inválido o fallo no alteran la información local; no se anuncia éxito antes de verificarlo. El mecanismo se determinará en arquitectura.
+- **Convención de interacción propuesta:** cuando ya existan datos, reforzar la confirmación mediante un texto aleatorio transitorio que el usuario transcriba correctamente, igual al candado de UI-24, antes de habilitar «Sustituir y restaurar». Esta modalidad concreta no está todavía aprobada; la confirmación explícita sí.
+
+Las condiciones no funcionales de conservación, privacidad, integridad, formato compatible y protección del archivo se especifican en AG-RNF-01. El formato físico se definirá en arquitectura. Las operaciones se representan en UI-26 y UI-27, con accesos en UI-12, y en DF-11 y DF-12.
+
+## 10. Verificación y seguimiento
 
 Las reglas funcionales principales están acordadas. Las convenciones operativas propuestas en RN-02, RN-06 y §§ 8.1, 8.3 y 8.4 no se consideran decisiones aprobadas independientemente; se identifican para validarlas con ejemplos antes de implementar. La condición de conflicto RF-18 es aceptada. Los límites de texto, formato específico de código de eliminación, particularidades de los selectores, formatos físicos de datos y rendimiento se definen en interacción, arquitectura y pruebas. No se han incorporado cuentas, sincronización ni recurrencia automática.
 
-## 10. Control documental
+## 11. Control documental
 
 | Versión | Fecha | Descripción |
 |---|---|---|
 | 0.1 | 18/12/2026 | Primera especificación. |
 | 0.2 | 18/12/2026 | Captura flexible, prioridades, eliminación protegida. |
 | 0.3 | 19/12/2026 | Consolidación de reglas de retraso, copia, historial, catálogo, archivado, recuperación y RF-18 superposición horaria. |
+| 0.4 | 20/12/2026 | Se incorporan RF-19 y RF-20: exportar y restaurar respaldo. Política específica de sustitución y confirmación pendiente. |
+| 0.5 | 20/12/2026 | Política aprobada de sustitución completa, sin fusión, con confirmación explícita y conservación de datos ante fallos. |
 
-Relacionados: AG-VIS-01, AG-DAT-01, AG-UI-01. Las siguientes etapas son diagramas de flujo, requisitos no funcionales, arquitectura y plan de pruebas.
+Relacionados: AG-VIS-01, AG-DAT-01, AG-UI-01, AG-FLU-01 y AG-RNF-01. Las siguientes etapas son validar las convenciones pendientes, arquitectura y plan de pruebas.

@@ -4,7 +4,7 @@
 
 *agendITA — Agenda personal móvil*
 
-**Identificador:** AG-VIS-01 **Versión:** 0.3 **Fecha:** 19/12/2026
+**Identificador:** AG-VIS-01 **Versión:** 0.4 **Fecha:** 20/12/2026
 
 **Estado:** Alcance funcional consolidado. No autoriza iniciar programación.
 
@@ -18,7 +18,7 @@ El usuario necesita resolver dos problemas: organizar su tiempo y documentar su 
 
 ## 3. Usuario y contexto
 
-Usuario principal: persona que organiza sus actividades personales y profesionales. El proyecto se concibe como aplicación móvil. No se han definido sistemas operativos móviles de destino, tecnología de implementación ni distribución comercial. No se incorporan cuentas, sincronización ni usuarios múltiples al alcance actual. El nombre agendITA alude al Instituto Tecnológico de Aguascalientes (ITA) y al diminutivo cariñoso «agendita».
+Usuario principal: persona que organiza sus actividades personales y profesionales. El proyecto se concibe como aplicación móvil. Android será la primera plataforma de destino, contemplando iOS a futuro. La aplicación operará localmente sin Internet; no se incorporan cuentas, sincronización ni usuarios múltiples al alcance actual. La tecnología de implementación y distribución se concretarán posteriormente. El nombre agendITA alude al Instituto Tecnológico de Aguascalientes (ITA) y al diminutivo cariñoso «agendita».
 
 ## 4. Objetivos específicos
 
@@ -41,6 +41,7 @@ Usuario principal: persona que organiza sus actividades personales y profesional
 - Advertencia no bloqueante de superposición de horarios en actividades pendientes no archivadas.
 - Archivado de actividades para conservar información sin necesidad de eliminarla.
 - Eliminación definitiva de actividades mediante una confirmación reforzada con texto aleatorio para evitar eliminaciones accidentales.
+- Exportación y restauración manual de respaldos completos para conservar los datos y facilitar la recuperación al cambiar de dispositivo.
 
 ## 6. Límites y criterios de diseño
 
@@ -50,7 +51,7 @@ Usuario principal: persona que organiza sus actividades personales y profesional
 - No se requiere búsqueda semántica por inteligencia artificial ni mostrar al usuario la puntuación interna de similitud.
 - El usuario puede registrar una actividad con la mínima información necesaria y enriquecerla posteriormente. Los horarios y etiquetas son opcionales; la prioridad tiene un valor predeterminado.
 - Se evitará presentar datos calculados que no aporten valor suficiente (por ejemplo, duración y tiempo restante).
-- La interfaz se documenta en AG-UI-01. Requisitos no funcionales, arquitectura técnica y pruebas se concretarán antes de implementar.
+- La interfaz se documenta en AG-UI-01 y los requisitos no funcionales en AG-RNF-01. Arquitectura técnica y pruebas se concretarán antes de implementar.
 
 ## 7. Criterios de éxito del producto
 
@@ -63,5 +64,6 @@ Propuestos para validar el alcance, sin constituir aún pruebas formales: el usu
 | 0.1 | 18/12/2026 | Primera consolidación de acuerdos y propuestas; pendiente de validación integral. |
 | 0.2 | 18/12/2026 | Ajuste del contexto del producto, registro flexible y eliminación con confirmación reforzada. |
 | 0.3 | 19/12/2026 | Alcance móvil, Agenda unificada y consolidación de recuperación, catálogos y advertencia horaria. |
+| 0.4 | 20/12/2026 | Android inicial, operación local sin Internet y respaldo/restauración manual. |
 
 Documentos relacionados: AG-DAT-01 (Diseño lógico de datos) AG-FUN-01 (Especificación funcional) y AG-UI-01 (Diseño de interfaz e interacción). Las referencias entre identificadores permiten rastrear objetivos, requisitos y datos. En revisiones posteriores se debe actualizar la versión y registrar los cambios aprobados.

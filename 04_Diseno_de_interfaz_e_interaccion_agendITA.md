@@ -1,12 +1,12 @@
 # Diseño de interfaz e interacción de agendITA
 
-**Identificador:** AG-UI-01 · **Versión:** 0.4 · **Fecha:** 19/12/2026
+**Identificador:** AG-UI-01 · **Versión:** 0.5 · **Fecha:** 20/12/2026
 
 **Estado:** Diseño consolidado conforme a los acuerdos funcionales; convenciones visuales y operativas por validar. No autoriza iniciar programación.
 
 ## 1. Alcance
 
-Propuesta móvil basada en AG-DAT-01 y AG-FUN-01 v0.3. Conserva el propósito, el modelo de datos y la identidad visual del boceto original. AG-FUN-01 es la fuente de verdad de las reglas de negocio; este documento describe la interacción y los ejemplos visuales. Los detalles por validar se identifican en cada panel. Agenda unificada: Semana inicial, Mes como variante, filtros y búsqueda con un único motor y acceso rápido estricto a retrasadas. Esta revisión incorpora la advertencia de conflicto horario (UI-25), la paginación en lotes de 20 y las reglas de catálogos. No se añaden cuentas, sincronización ni notificaciones.
+Propuesta móvil basada en AG-DAT-01 v0.3, AG-FUN-01 v0.5 y AG-RNF-01 v0.2. Conserva el propósito, el modelo de datos y la identidad visual del boceto original. AG-FUN-01 es la fuente de verdad de las reglas de negocio; este documento describe la interacción y los ejemplos visuales. Los detalles por validar se identifican en cada panel. Agenda unificada: Semana inicial, Mes como variante, filtros y búsqueda con un único motor y acceso rápido estricto a retrasadas. Esta revisión incorpora la advertencia de conflicto horario (UI-25), la paginación en lotes de 20 y las reglas de catálogos. En v0.5 se incorporan exportación y restauración manual en Ajustes (UI-26 y UI-27), sin cuentas, sincronización ni notificaciones.
 
 ## 2. Inventario y trazabilidad
 
@@ -22,7 +22,7 @@ Propuesta móvil basada en AG-DAT-01 y AG-FUN-01 v0.3. Conserva el propósito, e
 | UI-09 | Búsqueda especializada | Pantalla independiente | RF-12, RF-13, RF-14 |
 | UI-10 | Criterios adicionales | Variante de UI-09 | RF-12, RF-14, RF-15, RF-16 |
 | UI-11 | Resultados de consulta | Lista reutilizable / búsqueda / filtros | RF-02, RF-12, RF-13, RF-14, RF-15, RF-16 |
-| UI-12 | Ajustes | Pantalla independiente | RF-06, RF-07, RF-08 |
+| UI-12 | Ajustes | Pantalla independiente | RF-06, RF-07, RF-08, RF-19, RF-20 |
 | UI-13 | Catálogo de etiquetas | Pantalla independiente | RF-07 |
 | UI-14 | Formulario de etiqueta | Formulario reutilizable / alta y edición | RF-07 |
 | UI-15 | Catálogo de ubicaciones | Pantalla independiente | RF-08 |
@@ -36,6 +36,8 @@ Propuesta móvil basada en AG-DAT-01 y AG-FUN-01 v0.3. Conserva el propósito, e
 | UI-23 | Descartar cambios | Ventana emergente reutilizable | RF-01, RF-03, RF-05, RF-07, RF-08 |
 | UI-24 | Eliminación reforzada | Ventana emergente reutilizable | RF-17 · DAT-12 |
 | UI-25 | Advertencia de conflicto | Ventana emergente reutilizable | RF-18 · RN-06 |
+| UI-26 | Exportar respaldo | Pantalla independiente | RF-19 · RNF-05 |
+| UI-27 | Restaurar respaldo | Pantalla independiente | RF-20 · RNF-06 · RNF-07 |
 
 ## 3. Especificación de pantallas
 
@@ -43,7 +45,7 @@ Cada sección reúne su maqueta y especificación. El identificador UI-03 se ret
 
 ### UI-01 — Agenda · vista semanal
 
-![UI-01 — Agenda · vista semanal](peneles/UI-01.png)
+![UI-01 — Agenda · vista semanal](paneles/UI-01.png)
 
 **Tipo:** Pantalla principal unificada  
 **Trazabilidad:** RF-01, RF-02, RF-04, RF-16
@@ -58,7 +60,7 @@ Cada sección reúne su maqueta y especificación. El identificador UI-03 se ret
 
 ### UI-02 — Agenda · vista mensual
 
-![UI-02 — Agenda · vista mensual](peneles/UI-02.png)
+![UI-02 — Agenda · vista mensual](paneles/UI-02.png)
 
 **Tipo:** Variante de UI-01  
 **Trazabilidad:** RF-01, RF-02, RF-16
@@ -73,7 +75,7 @@ Cada sección reúne su maqueta y especificación. El identificador UI-03 se ret
 
 ### UI-04 — Nueva actividad
 
-![UI-04 — Nueva actividad](peneles/UI-04.png)
+![UI-04 — Nueva actividad](paneles/UI-04.png)
 
 **Tipo:** Formulario reutilizable · modo crear  
 **Trazabilidad:** RF-01, RF-07, RF-08, RF-18
@@ -88,7 +90,7 @@ Cada sección reúne su maqueta y especificación. El identificador UI-03 se ret
 
 ### UI-05 — Detalles opcionales
 
-![UI-05 — Detalles opcionales](peneles/UI-05.png)
+![UI-05 — Detalles opcionales](paneles/UI-05.png)
 
 **Tipo:** Variante del formulario UI-04  
 **Trazabilidad:** RF-01, RF-08, RF-11
@@ -103,7 +105,7 @@ Cada sección reúne su maqueta y especificación. El identificador UI-03 se ret
 
 ### UI-06 — Detalle de actividad
 
-![UI-06 — Detalle de actividad](peneles/UI-06.png)
+![UI-06 — Detalle de actividad](paneles/UI-06.png)
 
 **Tipo:** Pantalla independiente reutilizada  
 **Trazabilidad:** RF-02, RF-03, RF-04, RF-05, RF-06, RF-17
@@ -118,7 +120,7 @@ Cada sección reúne su maqueta y especificación. El identificador UI-03 se ret
 
 ### UI-07 — Editar o reprogramar
 
-![UI-07 — Editar o reprogramar](peneles/UI-07.png)
+![UI-07 — Editar o reprogramar](paneles/UI-07.png)
 
 **Tipo:** Reutilización de UI-04 y UI-05  
 **Trazabilidad:** RF-03, RF-09, RF-10, RF-11, RF-18
@@ -133,7 +135,7 @@ Cada sección reúne su maqueta y especificación. El identificador UI-03 se ret
 
 ### UI-08 — Duplicar actividad
 
-![UI-08 — Duplicar actividad](peneles/UI-08.png)
+![UI-08 — Duplicar actividad](paneles/UI-08.png)
 
 **Tipo:** Variante del formulario de registro  
 **Trazabilidad:** RF-05, RF-18 · RN-02
@@ -148,7 +150,7 @@ Cada sección reúne su maqueta y especificación. El identificador UI-03 se ret
 
 ### UI-09 — Búsqueda especializada
 
-![UI-09 — Búsqueda especializada](peneles/UI-09.png)
+![UI-09 — Búsqueda especializada](paneles/UI-09.png)
 
 **Tipo:** Pantalla independiente  
 **Trazabilidad:** RF-12, RF-13, RF-14
@@ -163,7 +165,7 @@ Cada sección reúne su maqueta y especificación. El identificador UI-03 se ret
 
 ### UI-10 — Criterios adicionales
 
-![UI-10 — Criterios adicionales](peneles/UI-10.png)
+![UI-10 — Criterios adicionales](paneles/UI-10.png)
 
 **Tipo:** Variante de UI-09  
 **Trazabilidad:** RF-12, RF-14, RF-15, RF-16
@@ -178,7 +180,7 @@ Cada sección reúne su maqueta y especificación. El identificador UI-03 se ret
 
 ### UI-11 — Resultados de consulta
 
-![UI-11 — Resultados de consulta](peneles/UI-11.png)
+![UI-11 — Resultados de consulta](paneles/UI-11.png)
 
 **Tipo:** Lista reutilizable · búsqueda / filtros  
 **Trazabilidad:** RF-02, RF-12, RF-13, RF-14, RF-15, RF-16
@@ -193,21 +195,22 @@ Cada sección reúne su maqueta y especificación. El identificador UI-03 se ret
 
 ### UI-12 — Ajustes
 
-![UI-12 — Ajustes](peneles/UI-12.png)
+![UI-12 — Ajustes](paneles/UI-12.png)
 
 **Tipo:** Pantalla independiente  
-**Trazabilidad:** RF-06, RF-07, RF-08
+**Trazabilidad:** RF-06, RF-07, RF-08, RF-19, RF-20
 
 
 - **Administración:** Acceso a catálogos de etiquetas y ubicaciones. No se requiere configurar catálogos para registrar una actividad.
 - **Archivo:** Ruta estable para acceder a las actividades archivadas, independiente de la navegación principal.
-- **Alcance reducido:** No se agregan cuentas, notificaciones, sincronización ni estadísticas. No se crean ajustes que carecen de una función aprobada.
+- **Respaldos:** Acceso a exportar una copia completa (UI-26) o restaurar un archivo válido por sustitución de toda la base local (UI-27).
+- **Alcance reducido:** No se agregan cuentas, notificaciones, sincronización ni estadísticas.
 
 **Por validar:** Si después se validan preferencias de visualización, se añadirán aquí, no como obligación inicial.
 
 ### UI-13 — Catálogo de etiquetas
 
-![UI-13 — Catálogo de etiquetas](peneles/UI-13.png)
+![UI-13 — Catálogo de etiquetas](paneles/UI-13.png)
 
 **Tipo:** Pantalla independiente  
 **Trazabilidad:** RF-07
@@ -222,7 +225,7 @@ Cada sección reúne su maqueta y especificación. El identificador UI-03 se ret
 
 ### UI-14 — Formulario de etiqueta
 
-![UI-14 — Formulario de etiqueta](peneles/UI-14.png)
+![UI-14 — Formulario de etiqueta](paneles/UI-14.png)
 
 **Tipo:** Formulario reutilizable · alta y edición  
 **Trazabilidad:** RF-07
@@ -237,7 +240,7 @@ Cada sección reúne su maqueta y especificación. El identificador UI-03 se ret
 
 ### UI-15 — Catálogo de ubicaciones
 
-![UI-15 — Catálogo de ubicaciones](peneles/UI-15.png)
+![UI-15 — Catálogo de ubicaciones](paneles/UI-15.png)
 
 **Tipo:** Pantalla independiente  
 **Trazabilidad:** RF-08
@@ -251,7 +254,7 @@ Cada sección reúne su maqueta y especificación. El identificador UI-03 se ret
 
 ### UI-16 — Formulario de ubicación
 
-![UI-16 — Formulario de ubicación](peneles/UI-16.png)
+![UI-16 — Formulario de ubicación](paneles/UI-16.png)
 
 **Tipo:** Formulario reutilizable · alta y edición  
 **Trazabilidad:** RF-08
@@ -266,7 +269,7 @@ Cada sección reúne su maqueta y especificación. El identificador UI-03 se ret
 
 ### UI-17 — Actividades archivadas
 
-![UI-17 — Actividades archivadas](peneles/UI-17.png)
+![UI-17 — Actividades archivadas](paneles/UI-17.png)
 
 **Tipo:** Pantalla independiente  
 **Trazabilidad:** RF-06, RF-12, RF-17
@@ -281,7 +284,7 @@ Cada sección reúne su maqueta y especificación. El identificador UI-03 se ret
 
 ### UI-18 — Historial textual
 
-![UI-18 — Historial textual](peneles/UI-18.png)
+![UI-18 — Historial textual](paneles/UI-18.png)
 
 **Tipo:** Panel de consulta reutilizable  
 **Trazabilidad:** RF-09, RF-10, RF-15
@@ -296,7 +299,7 @@ Cada sección reúne su maqueta y especificación. El identificador UI-03 se ret
 
 ### UI-19 — Filtros de consulta
 
-![UI-19 — Filtros de consulta](peneles/UI-19.png)
+![UI-19 — Filtros de consulta](paneles/UI-19.png)
 
 **Tipo:** Panel reutilizable  
 **Trazabilidad:** RF-02, RF-06, RF-12, RF-13, RF-16
@@ -311,7 +314,7 @@ Cada sección reúne su maqueta y especificación. El identificador UI-03 se ret
 
 ### UI-20 — Cambio de estatus
 
-![UI-20 — Cambio de estatus](peneles/UI-20.png)
+![UI-20 — Cambio de estatus](paneles/UI-20.png)
 
 **Tipo:** Selector emergente reutilizable  
 **Trazabilidad:** RF-04, RF-09
@@ -326,7 +329,7 @@ Cada sección reúne su maqueta y especificación. El identificador UI-03 se ret
 
 ### UI-21 — Motivo de modificación
 
-![UI-21 — Motivo de modificación](peneles/UI-21.png)
+![UI-21 — Motivo de modificación](paneles/UI-21.png)
 
 **Tipo:** Ventana emergente reutilizable  
 **Trazabilidad:** RF-03, RF-09, RF-10
@@ -340,7 +343,7 @@ Cada sección reúne su maqueta y especificación. El identificador UI-03 se ret
 
 ### UI-22 — Archivar o restaurar
 
-![UI-22 — Archivar o restaurar](peneles/UI-22.png)
+![UI-22 — Archivar o restaurar](paneles/UI-22.png)
 
 **Tipo:** Ventana emergente reutilizable  
 **Trazabilidad:** RF-06
@@ -354,7 +357,7 @@ Cada sección reúne su maqueta y especificación. El identificador UI-03 se ret
 
 ### UI-23 — Descartar cambios
 
-![UI-23 — Descartar cambios](peneles/UI-23.png)
+![UI-23 — Descartar cambios](paneles/UI-23.png)
 
 **Tipo:** Ventana emergente reutilizable  
 **Trazabilidad:** RF-01, RF-03, RF-05, RF-07, RF-08
@@ -368,7 +371,7 @@ Cada sección reúne su maqueta y especificación. El identificador UI-03 se ret
 
 ### UI-24 — Eliminación reforzada
 
-![UI-24 — Eliminación reforzada](peneles/UI-24.png)
+![UI-24 — Eliminación reforzada](paneles/UI-24.png)
 
 **Tipo:** Ventana emergente reutilizable  
 **Trazabilidad:** RF-17 · DAT-12
@@ -383,7 +386,7 @@ Cada sección reúne su maqueta y especificación. El identificador UI-03 se ret
 
 ### UI-25 — Advertencia de conflicto
 
-![UI-25 — Advertencia de conflicto](peneles/UI-25.png)
+![UI-25 — Advertencia de conflicto](paneles/UI-25.png)
 
 **Tipo:** Ventana emergente reutilizable  
 **Trazabilidad:** RF-18 · RN-06
@@ -396,12 +399,42 @@ Cada sección reúne su maqueta y especificación. El identificador UI-03 se ret
 
 **Por validar:** Presentación de la lista cuando existen múltiples conflictos; deberá permitir desplazamiento.
 
+### UI-26 — Exportar respaldo
+
+![UI-26 — Exportar respaldo](paneles/UI-26.png)
+
+**Tipo:** Pantalla independiente  
+**Trazabilidad:** RF-19 · RNF-05
+
+
+- **Contenido:** Genera una copia completa de las tres tablas, incluidas actividades archivadas, notas, historial, catálogo y relaciones. No modifica datos locales.
+- **Destino:** Abre el selector de archivos del dispositivo. El usuario elige el nombre y la ubicación de destino, y confirma el archivo.
+- **Privacidad:** Advertir que el archivo contiene información personal. No se requieren cuenta ni conexión cuando se guarda localmente.
+- **Resultado:** Mostrar progreso si procede y después éxito con destino, o error comprensible. Cancelar no altera la base; una copia incompleta no debe presentarse como válida.
+
+**Por validar:** Formato físico y protección del archivo por definir en arquitectura.
+
+### UI-27 — Restaurar respaldo
+
+![UI-27 — Restaurar respaldo](paneles/UI-27.png)
+
+**Tipo:** Pantalla independiente  
+**Trazabilidad:** RF-20 · RNF-06 · RNF-07
+
+
+- **Selección y validación:** Elegir un archivo del dispositivo. Mostrar un resumen cuando sea válido; ante archivo incompleto, incompatible o incorrecto, avisar y no habilitar la restauración.
+- **Sustitución aprobada:** Se reemplazan todas las actividades, catálogos y relaciones por los del respaldo. Si hay datos existentes, mostrar advertencia y solicitar confirmación explícita.
+- **Candado propuesto:** Sobre una base no vacía, se propone transcribir texto aleatorio antes de habilitar Sustituir y restaurar. En base vacía, confirmación simple.
+- **Resultado:** Solo informar éxito tras verificar integridad. Cancelar o fallar conserva la base previa; regresar a Ajustes y actualizar las vistas si se completa.
+
+**Por validar:** Ratificar el texto reforzado de confirmación. En el ejemplo el texto incompleto mantiene deshabilitada la acción.
+
 ## 4. Navegación propuesta
 
 - Agenda (UI-01 / UI-02) → seleccionar día → detalle (UI-06) o nueva actividad (UI-04).
 - Agenda → Filtros (UI-19) → lista ordenada por similitud (UI-11, motor compartido) → detalle; el acceso rápido a retrasadas abre esa lista con restricción estricta sin limitar fechas.
 - Buscar (UI-09 / UI-10) → resultados (UI-11) → detalle.
-- Ajustes (UI-12) → etiquetas (UI-13 / UI-14), ubicaciones (UI-15 / UI-16) o archivadas (UI-17).
+- Ajustes (UI-12) → etiquetas (UI-13 / UI-14), ubicaciones (UI-15 / UI-16), archivadas (UI-17), exportar respaldo (UI-26) o restaurar respaldo (UI-27).
 - Detalle (UI-06) → editar (UI-07), duplicar (UI-08), historial (UI-18), estatus (UI-20), motivo (UI-21), archivar/restaurar (UI-22), eliminación (UI-24).
 - Filtros (UI-19) se reutilizan según contexto; descartar cambios (UI-23) se reutiliza en formularios con modificaciones pendientes.
 - Crear, editar o duplicar → validar → advertencia no bloqueante UI-25 si se detecta conflicto → guardar o volver a editar.
@@ -417,3 +450,4 @@ Validar las convenciones operativas propuestas en AG-FUN-01, los estados vacíos
 | 0.2 | 19/12/2026 | Catálogo de 24 bocetos, trazabilidad funcional y supuestos por validar. |
 | 0.3 | 19/12/2026 | Unificación de Agenda y Calendario; tres destinos de navegación, 23 bocetos y lista filtrada reutilizable. UI-03 queda absorbida por UI-01. |
 | 0.4 | 19/12/2026 | Motor común de búsqueda y filtrado, catálogos consolidados y diálogo de conflicto UI-25 (24 bocetos). |
+| 0.5 | 20/12/2026 | Ajustes incorpora respaldo manual; paneles UI-26 y UI-27 (26 bocetos). |
