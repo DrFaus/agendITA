@@ -4,9 +4,9 @@
 
 *Modelo relacional y diccionario de datos*
 
-**Identificador:** AG-DAT-01 **Versión:** 0.2 **Fecha:** 18/12/2026
+**Identificador:** AG-DAT-01 **Versión:** 0.3 **Fecha:** 19/12/2026
 
-**Estado:** Modelo lógico consolidado; pendiente de validación integral y diseño físico. No autoriza iniciar programación.
+**Estado:** Modelo lógico y reglas de integridad consolidados; pendiente de diseño físico. No autoriza iniciar programación.
 
 ## 1. Propósito y alcance
 
@@ -84,36 +84,36 @@ El modelo tiene tres tablas y 26 campos (17, 5 y 4). No se incorporan campos nue
 
 ## 7. Reglas de integridad y conservación
 
-Los identificadores DAT se conservan desde la versión 0.1. Las reglas técnicas que no han recibido confirmación individual quedan previstas para revisión integral.
+Los identificadores DAT se conservan desde la versión 0.1. Las reglas lógicas respaldan las decisiones de AG-FUN-01; las restricciones físicas se concretarán en arquitectura.
 
 | ID | Regla lógica | Estado |
 | --- | --- | --- |
 | DAT-01 | Los identificadores son únicos, automáticos y no modificables por el usuario; duplicar una actividad genera una identidad nueva. | Acordada en concepto |
-| DAT-02 | Las referencias a etiquetas y ubicaciones deben corresponder a registros existentes de sus respectivos catálogos. | Regla técnica propuesta |
-| DAT-03 | Los dos campos de ubicación pueden estar vacíos, pero no llenarse simultáneamente. | Regla técnica propuesta |
-| DAT-04 | Desactivar una etiqueta conserva las asociaciones históricas. Una actividad puede tener cero o una etiqueta. | Acordada |
-| DAT-05 | Los valores vigentes reemplazan los anteriores y el reporte de cambios se amplía; no se almacenan versiones. | Acordada |
+| DAT-02 | Las referencias a etiquetas y ubicaciones deben corresponder a registros existentes de sus respectivos catálogos. | Derivada de RF-07 y RF-08 |
+| DAT-03 | Los dos campos de ubicación pueden estar vacíos, pero no llenarse simultáneamente. | Derivada de RF-08 |
+| DAT-04 | Desactivar una etiqueta o ubicación conserva las asociaciones históricas. Los elementos inactivos no se ofrecen para nuevas asignaciones. | Acordada |
+| DAT-05 | Los valores vigentes reemplazan los anteriores y el reporte de cambios se amplía por cada modificación efectiva; no se almacenan versiones. | Acordada |
 | DAT-06 | La aplicación genera fecha de creación y última modificación; ambas se inicializan al registrar la actividad. | Acordada en concepto |
-| DAT-07 | La fecha final no puede ser anterior al inicio. Si las fechas son iguales y ambas horas están definidas, la hora final no puede ser anterior a la inicial. | Regla técnica propuesta |
-| DAT-08 | Evitar nombres duplicados en cada catálogo (ignorar mayúsculas y espacios innecesarios) y conservar vínculos al renombrar. | Regla técnica propuesta |
-| DAT-09 | El nombre de tarea no puede estar vacío ni contener solo espacios. | Regla técnica propuesta |
+| DAT-07 | La fecha final no puede ser anterior al inicio. Si las fechas son iguales y ambas horas están definidas, la hora final no puede ser anterior a la inicial. | Derivada de RF-01 |
+| DAT-08 | No permitir nombres duplicados en cada catálogo (ignorar mayúsculas y espacios innecesarios, incluso entre inactivos). Renombrar conserva el identificador y los vínculos; el cambio se refleja retroactivamente. | Acordada |
+| DAT-09 | El nombre de tarea no puede estar vacío ni contener solo espacios. | Derivada de RF-01 |
 | DAT-10 | Estatus y prioridad admiten únicamente los valores definidos en el diccionario. | Acordada |
-| DAT-11 | No se impide almacenar actividades con horarios simultáneos. | Regla técnica propuesta |
+| DAT-11 | No se impide almacenar actividades con horarios simultáneos. Se advierte una superposición conforme a RF-18 sin guardar un campo adicional. | Acordada |
 | DAT-12 | La eliminación definitiva de una actividad y su historial requiere confirmación reforzada mediante transcripción de un texto aleatorio; no se elimina automáticamente. | Acordada |
-| DAT-13 | Una etiqueta o ubicación asociada a actividades no se elimina físicamente mientras existan asociaciones; se propone desactivarla o reasignar sus asociaciones antes de eliminarla. | Regla técnica propuesta |
+| DAT-13 | Una etiqueta o ubicación solo puede eliminarse si no tiene actividades asociadas, incluidas archivadas. Si existen asociaciones, puede desactivarse; no se eliminan los vínculos. | Acordada |
 
 ### Conservación de actividades y catálogos
 
 - Cancelar cambia el estatus y conserva datos e historial.
-- Archivar conserva el registro y permite recuperarlo; el comportamiento de las consultas y el desarchivado se precisará en la especificación funcional.
+- Archivar o restaurar modifica exclusivamente la marca archivada, las marcas automáticas y el historial; conserva el estatus y demás información. Las archivadas no aparecen en Agenda por defecto.
 - Eliminar definitivamente retira la actividad y su historial de la base de datos, únicamente después de una confirmación reforzada. El código de confirmación es transitorio, no se guarda en la base de datos y no constituye autenticación ni una prueba para distinguir personas de robots.
-- La desactivación de catálogos preserva sus vínculos. La política de eliminación de registros de catálogo queda sujeta a validar las restricciones referenciales.
+- La modificación de un elemento del catálogo afecta retroactivamente a todas las actividades vinculadas por su identificador. No se exige confirmación reforzada ni se agrega un reporte individual a cada actividad por editar su catálogo. Desactivar y reactivar conserva las referencias. La eliminación física de un elemento se permite únicamente si no tiene referencias; no se introduce un campo eliminada ni una eliminación en cascada.
 
 No se establece por ahora una longitud arbitraria para notas, descripciones o historial; los límites físicos, si fueran necesarios, se decidirán según la tecnología y las necesidades de conservación.
 
 ## 8. Historial y búsqueda
 
-El historial registra texto generado por la aplicación, con fecha y hora de modificación, valores anteriores y nuevos de los campos cambiados y nota opcional del motivo. Ejemplo: «19/12/2026, 14:20. Se cambió la hora de inicio de 10:00 a 11:00. Motivo: cambio de disponibilidad». No se incorpora nota_cambios como columna separada.
+El historial registra texto generado por la aplicación, con fecha y hora de modificación, valores anteriores y nuevos de los campos cambiados y nota opcional del motivo. Ejemplo: «19/12/2026, 14:20. Se cambió la hora de inicio de 10:00 a 11:00. Motivo: cambio de disponibilidad». No se incorpora nota_cambios como columna separada. Se registra la creación y todas las modificaciones efectivas de atributos del registro (incluidos cambios de notas, estatus, archivo y restauración); no se registra por separado la actualización de ultima_modificacion o la ampliación del propio historial. Un guardado sin cambios no genera reporte ni altera ultima_modificacion.
 
 La búsqueda consulta campos vigentes y puede buscar fragmentos en el historial. Dado que el historial es texto y no una colección de versiones estructuradas, no se garantiza reconstruir estados anteriores ni combinar con precisión sus atributos. Esta limitación es deliberada para simplificar el diseño.
 
@@ -125,7 +125,8 @@ La búsqueda consulta campos vigentes y puede buscar fragmentos en el historial.
 | PD-02 | Etiqueta opcional. | Resuelta |
 | PD-03 | Prioridad baja, normal o alta; normal por defecto. | Resuelta |
 | PD-04 | Exclusión de fechas reales de inicio y fin. | Resuelta |
-| PD-05 | Eliminación definitiva con confirmación reforzada; archivado sin eliminación. Precisar políticas de catálogo, límites físicos y validación de restricciones técnicas. | Resuelta en concepto; detalles pendientes |
+| PD-05 | Eliminación definitiva con confirmación reforzada; archivado sin eliminación. Eliminación del catálogo solo sin referencias, modificación retroactiva y desactivación reversible. | Resuelta |
+| PD-07 | Búsqueda, filtros, retraso y conflictos horarios son cálculos derivados; no requieren campos adicionales. | Resuelta |
 | PD-06 | Validar integridad del diseño completo, elegir tipos físicos, índices y tecnología de almacenamiento en la etapa de arquitectura. | Pendiente |
 
 ## 10. Trazabilidad
@@ -144,5 +145,6 @@ La búsqueda consulta campos vigentes y puede buscar fragmentos en el historial.
 | --- | --- | --- |
 | 0.1 | 18/12/2026 | Primera consolidación de acuerdos y propuestas; pendiente de validación integral. |
 | 0.2 | 18/12/2026 | Consolidación de tres tablas y 26 campos; obligatoriedad, valores iniciales, fechas reales excluidas y política de eliminación protegida. |
+| 0.3 | 19/12/2026 | Reglas definitivas de catálogos, historial, archivado, duplicación y conflictos; se conservan las tres tablas y 26 campos. |
 
 Documentos relacionados: AG-VIS-01 (Visión y alcance) y AG-FUN-01 (Especificación funcional). Las referencias entre identificadores permiten rastrear objetivos, requisitos y datos. En revisiones posteriores se debe actualizar la versión y registrar los cambios aprobados.
